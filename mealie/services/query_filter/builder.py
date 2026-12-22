@@ -271,6 +271,8 @@ class QueryFilterBuilder:
             if i == len(group) - 1:
                 return consolidated_group_builder.self_group()
 
+        return None
+
     @classmethod
     def get_model_and_model_attr_from_attr_string[Model: SqlAlchemyBase](
         cls,
