@@ -52,16 +52,6 @@ def clean_recipe_folders(root_dir: Path, dry_run: bool) -> int:
     return cleaned_dirs
 
 
-def tail_log(log_file: Path, n: int) -> list[str]:
-    try:
-        with open(log_file) as f:
-            lines = f.readlines()
-    except FileNotFoundError:
-        return ["no log file found"]
-
-    return lines[-n:]
-
-
 @controller(router)
 class AdminMaintenanceController(BaseAdminController):
     @router.get("", response_model=MaintenanceSummary)
