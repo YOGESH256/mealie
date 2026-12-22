@@ -60,11 +60,6 @@ class ABCMinifier(ABC):
         self._opts = opts or MinifierOptions()
         self.logger = logger or Logger("Minifier")
 
-    def get_image_sizes(self, org_img: Path, min_img: Path, tiny_img: Path):
-        self.logger.info(
-            f"{org_img.name} Minified: {sizeof_fmt(org_img)} -> {sizeof_fmt(min_img)} -> {sizeof_fmt(tiny_img)}"
-        )
-
     @abstractmethod
     def minify(self, image_path: Path, force=True): ...
 
