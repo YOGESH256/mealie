@@ -6,10 +6,6 @@ from mealie.repos.repository_factory import AllRepositories
 from mealie.schema.recipe.recipe_organizers import CategoryOut, CategorySave, TagOut, TagSave, ToolOut, ToolSave
 
 
-class NoContextException(Exception):
-    pass
-
-
 @dataclass(slots=True)
 class ScraperContext:
     repos: AllRepositories
