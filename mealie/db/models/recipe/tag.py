@@ -1,9 +1,8 @@
 from typing import TYPE_CHECKING
 
 import sqlalchemy as sa
-import sqlalchemy.orm as orm
 from slugify import slugify
-from sqlalchemy import literal
+from sqlalchemy import literal, orm
 from sqlalchemy.orm import Mapped, mapped_column, query_expression, validates
 
 from mealie.core import root_logger
