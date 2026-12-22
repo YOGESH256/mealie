@@ -45,10 +45,11 @@ def is_video_url(url: str) -> bool:
 def parse_subtitle_content(subtitle_content: str) -> str:
     # TODO: is there a better way to parse subtitles that's more efficient?
 
-    lines = []
-    for line in subtitle_content.split("\n"):
-        if line.strip() and not line.startswith("WEBVTT") and "-->" not in line and not line.isdigit():
-            lines.append(line.strip())
+    lines = [
+        line.strip()
+        for line in subtitle_content.split("\n")
+        if line.strip() and not line.startswith("WEBVTT") and "-->" not in line and not line.isdigit()
+    ]
 
     raw_content = " ".join(lines)
     content = re.sub(r"<[^>]+>", "", raw_content)
