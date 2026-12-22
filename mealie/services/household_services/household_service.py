@@ -76,8 +76,7 @@ class HouseholdService(BaseService):
         household_recipe_out = self.repos.household_recipes.get_by_recipe(recipe.id)
         if household_recipe_out:
             return household_recipe_out.cast(HouseholdRecipeSummary)
-        else:
-            return HouseholdRecipeSummary(recipe_id=recipe.id)
+        return HouseholdRecipeSummary(recipe_id=recipe.id)
 
     def set_household_recipe(self, recipe_slug: str | UUID, data: HouseholdRecipeUpdate) -> HouseholdRecipeSummary:
         """Sets the household's recipe data"""
