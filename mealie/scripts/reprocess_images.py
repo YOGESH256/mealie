@@ -67,8 +67,7 @@ def fetch_recipe_ids(force_all: bool = False) -> set[UUID4]:
         logger.info("!!Force processing all recipes regardless of current image state")
         return recipe_ids
 
-    else:
-        return {recipe_id for recipe_id in recipe_ids if check_needs_reprocess(recipe_id)}
+    return {recipe_id for recipe_id in recipe_ids if check_needs_reprocess(recipe_id)}
 
 
 def reprocess_recipe_images(recipe_id: UUID4, force_all: bool = False) -> None:
