@@ -108,10 +108,7 @@ class QueryFilterBuilderComponent:
         """Validate value against an model attribute's type and return a validated value, or raise a ValueError"""
 
         sanitized_values: list[Any]
-        if not isinstance(self.value, list):
-            sanitized_values = [self.value]
-        else:
-            sanitized_values = list(self.value)
+        sanitized_values = [self.value] if not isinstance(self.value, list) else list(self.value)
 
         for i, v in enumerate(sanitized_values):
             # always allow querying for null values
