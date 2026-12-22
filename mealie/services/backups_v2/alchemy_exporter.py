@@ -157,25 +157,6 @@ class AlchemyExporter(BaseService):
 
         return valid_rows
 
-    def dump_schema(self) -> dict:
-        """
-        Returns the schema of the SQLAlchemy database as a python dictionary. This dictionary is wrapped by
-        jsonable_encoder to ensure that the object can be converted to a json string.
-        """
-        with self.engine.connect() as connection:
-            self.meta.reflect(bind=self.engine)
-
-            all_tables = self.meta.tables.values()
-
-            results = {
-                **{table.name: [] for table in all_tables},
-                "alembic_version": [
-                    dict(row) for row in connection.execute(text("SELECT * FROM alembic_version")).mappings()
-                ],
-            }
-
-            return jsonable_encoder(results)
-
     def dump(self) -> dict[str, list[dict]]:
         """
         Returns the entire SQLAlchemy database as a python dictionary. This dictionary is wrapped by
