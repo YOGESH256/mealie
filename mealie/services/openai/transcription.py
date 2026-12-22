@@ -52,8 +52,7 @@ def parse_subtitle_content(subtitle_content: str) -> str:
     ]
 
     raw_content = " ".join(lines)
-    content = re.sub(r"<[^>]+>", "", raw_content)
-    return content
+    return re.sub(r"<[^>]+>", "", raw_content)
 
 
 def download_video(url: str, temp_path: Path) -> TranscribedAudio:
