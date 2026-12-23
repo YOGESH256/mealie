@@ -106,8 +106,7 @@ def clean_string(text: str | list | int | float) -> str:
         if isinstance(text, list):
             if text:
                 return clean_string(text[0])
-            else:
-                text = ""
+            text = ""
         elif text is None:
             text = ""
         else:
