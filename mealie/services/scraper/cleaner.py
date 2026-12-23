@@ -378,7 +378,7 @@ def _sanitize_instruction_text(line: str | dict) -> str:
     line = typing.cast(str, line)
     clean_line = clean_string(line.strip())
 
-    while not clean_line == (clean_line := clean_string(clean_line)):
+    while clean_line != (clean_line := clean_string(clean_line)):
         pass
 
     return clean_line
