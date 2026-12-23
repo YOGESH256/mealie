@@ -177,7 +177,7 @@ def auto_init():  # sourcery no-metrics
             model_columns: ColumnCollection = alchemy_mapper.columns
             relationships = alchemy_mapper.relationships
 
-            session: Session = kwargs.get("session", None)
+            session: Session = kwargs.get("session")
             group_id = kwargs.get("group_id")
 
             if session is None:
