@@ -82,7 +82,7 @@ class HttpRepo[C: BaseModel, R: BaseModel, U: BaseModel]:
                 status.HTTP_404_NOT_FOUND,
                 detail=ErrorResponse.respond(message=msg, exception=str(ex)),
             )
-        elif isinstance(ex, sqlalchemy.exc.IntegrityError):
+        if isinstance(ex, sqlalchemy.exc.IntegrityError):
             if is_unique_violation(ex):
                 msg = "This item already exists."
             raise HTTPException(
