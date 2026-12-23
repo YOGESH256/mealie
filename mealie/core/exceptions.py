@@ -38,8 +38,6 @@ class MissingRequiredData(Exception):
     resource cannot exist without.
     """
 
-    pass
-
 
 class NoEntryFound(Exception):
     """
