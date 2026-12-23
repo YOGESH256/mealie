@@ -181,38 +181,40 @@ async def _attempt(
       rotating won't fix, and the caller should stop.
     """
     transport = _build_transport(impersonation, proxy)
-    async with AsyncClient(transport=transport) as client:
-        async with client.stream(method, url, timeout=timeout, follow_redirects=True) as resp:
-            status_code = resp.status_code
-            retry_after = resp.headers.get("Retry-After")
+    async with (
+        AsyncClient(transport=transport) as client,
+        client.stream(method, url, timeout=timeout, follow_redirects=True) as resp,
+    ):
+        status_code = resp.status_code
+        retry_after = resp.headers.get("Retry-After")
 
-            blocked = is_challenge_status(status_code) or headers_indicate_challenge(resp.headers)
+        blocked = is_challenge_status(status_code) or headers_indicate_challenge(resp.headers)
 
-            if blocked:
-                logger.debug(f'Challenge/block detected (status={status_code}) with impersonation "{impersonation}"')
+        if blocked:
+            logger.debug(f'Challenge/block detected (status={status_code}) with impersonation "{impersonation}"')
+            return None, True, status_code, retry_after
+
+        if status_code >= 400:
+            # A genuine client/server error (e.g. 404, 410, 500) that a different fingerprint
+            # won't resolve. Stop rotating.
+            logger.debug(f'Error status code {status_code} with impersonation "{impersonation}"')
+            return None, False, status_code, retry_after
+
+        content = b""
+        if read_body:
+            content = await _read_capped(resp, timeout, max_bytes)
+            if body_indicates_challenge(content):
+                logger.debug(f'Challenge page body detected with impersonation "{impersonation}"')
                 return None, True, status_code, retry_after
 
-            if status_code >= 400:
-                # A genuine client/server error (e.g. 404, 410, 500) that a different fingerprint
-                # won't resolve. Stop rotating.
-                logger.debug(f'Error status code {status_code} with impersonation "{impersonation}"')
-                return None, False, status_code, retry_after
-
-            content = b""
-            if read_body:
-                content = await _read_capped(resp, timeout, max_bytes)
-                if body_indicates_challenge(content):
-                    logger.debug(f'Challenge page body detected with impersonation "{impersonation}"')
-                    return None, True, status_code, retry_after
-
-            result = FetchResult(
-                content=content,
-                status_code=status_code,
-                url=str(resp.url),
-                headers=resp.headers,
-                encoding=resp.encoding,
-            )
-            return result, False, status_code, retry_after
+        result = FetchResult(
+            content=content,
+            status_code=status_code,
+            url=str(resp.url),
+            headers=resp.headers,
+            encoding=resp.encoding,
+        )
+        return result, False, status_code, retry_after
 
 
 async def _rotate(
