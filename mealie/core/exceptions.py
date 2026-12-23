@@ -58,8 +58,6 @@ class OpenAIServiceError(Exception):
     This exception is raised when there is an error communicating with OpenAI services.
     """
 
-    pass
-
 
 class RateLimitError(Exception):
     """
