@@ -249,9 +249,8 @@ class RecipeService(RecipeServiceBase):
         query = self.repos.users.get_one(user_id)
         if query:
             return user_id
-        else:
-            # default to the current user
-            return str(self.user.id)
+        # default to the current user
+        return str(self.user.id)
 
     def _transform_category_or_tag(self, data: dict, repo: RepositoryGeneric) -> dict | None:
         slug = data.get("slug")
