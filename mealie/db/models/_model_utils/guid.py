@@ -25,12 +25,11 @@ class GUID(TypeDecorator):
             return value
         elif dialect.name == "postgresql":
             return str(value)
+        elif not isinstance(value, uuid.UUID):
+            return f"{uuid.UUID(value).int:032x}"
         else:
-            if not isinstance(value, uuid.UUID):
-                return f"{uuid.UUID(value).int:032x}"
-            else:
-                # hexstring
-                return f"{value.int:032x}"
+            # hexstring
+            return f"{value.int:032x}"
 
     def load_dialect_impl(self, dialect):
         if dialect.name == "postgresql":
