@@ -330,7 +330,7 @@ def clean_instructions(steps_object: list | dict | str, default: list | None = N
             # "Instruction A\nInstruction B\nInstruction C"
             # '{"0": {"text": "Instruction A"}, "1": {"text": "Instruction B"}, "2": {"text": "Instruction C"}}'
             #
-            if step_as_str.startswith("[") or step_as_str.startswith("{"):
+            if step_as_str.startswith(("[", "{")):
                 try:
                     return clean_instructions(json.loads(step_as_str))
                 except json.JSONDecodeError:
