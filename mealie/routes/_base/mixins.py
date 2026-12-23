@@ -89,11 +89,10 @@ class HttpRepo[C: BaseModel, R: BaseModel, U: BaseModel]:
                 status.HTTP_409_CONFLICT,
                 detail=ErrorResponse.respond(message=msg, exception=str(ex)),
             )
-        else:
-            raise HTTPException(
-                status.HTTP_400_BAD_REQUEST,
-                detail=ErrorResponse.respond(message=msg, exception=str(ex)),
-            )
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            detail=ErrorResponse.respond(message=msg, exception=str(ex)),
+        )
 
     def create_one(self, data: C) -> R | None:
         item: R | None = None
