@@ -31,8 +31,6 @@ class SlugError(Exception):
     This exception is raised when the recipe name generates an invalid slug.
     """
 
-    pass
-
 
 class MissingRequiredData(Exception):
     """
