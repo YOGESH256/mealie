@@ -558,8 +558,7 @@ class RecipeService(RecipeServiceBase):
         def replace_recipe_step(step: RecipeStep) -> RecipeStep:
             new_id = uuid4()
             new_text = step.text.replace(str(old_recipe.id), str(draft.id))
-            new_step = step.model_copy(update={"id": new_id, "text": new_text})
-            return new_step
+            return step.model_copy(update={"id": new_id, "text": new_text})
 
         # Copy ingredients to make them independent of the original
         def copy_recipe_ingredient(ingredient: RecipeIngredient):
