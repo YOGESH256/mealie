@@ -486,7 +486,7 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
         if not request_query.order_by:
             return query
 
-        elif request_query.order_by == "random":
+        if request_query.order_by == "random":
             # randomize outside of database, since not all db's can set random seeds
             # this solution is db-independent & stable to paging
             shuffled_ids = self._shuffled_ids(query, request_query.pagination_seed)
