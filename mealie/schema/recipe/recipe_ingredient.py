@@ -360,8 +360,7 @@ class RecipeIngredientBase(MealieModel):
             if qty.is_integer():
                 return str(int(qty))
 
-            else:
-                return str(qty)
+            return str(qty)
 
         # fraction
         qty = Fraction(self.quantity or 0).limit_denominator(MAX_INGREDIENT_DENOMINATOR)
