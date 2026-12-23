@@ -758,10 +758,9 @@ def clean_nutrition(nutrition: dict | None) -> dict[str, str]:
     for key in ["sodiumContent", "cholesterolContent"]:
         if key not in output_nutrition:
             continue
-        if val := nutrition.get(key, None):
-            if isinstance(val, str) and MATCH_GRAMS.search(val):
-                with contextlib.suppress(AttributeError, TypeError):
-                    output_nutrition[key] = str(float(output_nutrition[key]) * 1000)
+        if (val := nutrition.get(key, None)) and isinstance(val, str) and MATCH_GRAMS.search(val):
+            with contextlib.suppress(AttributeError, TypeError):
+                output_nutrition[key] = str(float(output_nutrition[key]) * 1000)
 
     for key in ["calories"]:
         if val := nutrition.get(key, None):
