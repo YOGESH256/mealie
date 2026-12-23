@@ -430,8 +430,7 @@ class QueryFilterBuilder:
             if relationships:
                 # "none of the related rows match", rather than "some related row doesn't match"
                 return sa.not_(cls._wrap_in_relationships(model_attr.in_(value), relationships))
-            else:
-                element = sa.not_(model_attr.in_(value))
+            element = sa.not_(model_attr.in_(value))
 
         elif component.relationship is RelationalKeyword.CONTAINS_ALL:
             if len(value) == 1:
