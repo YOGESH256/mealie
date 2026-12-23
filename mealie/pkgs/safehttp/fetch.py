@@ -1,4 +1,5 @@
 import asyncio
+import contextlib
 import random
 import time
 from dataclasses import dataclass
@@ -148,11 +149,9 @@ async def _sleep_backoff(retry_after: str | None, deadline: float) -> None:
     """Sleeps a jittered backoff before the next attempt, never past the overall deadline."""
     delay = _BASE_BACKOFF
     if retry_after:
-        try:
+        with contextlib.suppress(ValueError):
             # Retry-After may be a delta-seconds integer; if it's an HTTP-date we ignore it.
             delay = max(delay, float(retry_after))
-        except ValueError:
-            pass
 
     delay = min(delay, _MAX_BACKOFF) + random.uniform(0, _BACKOFF_JITTER)
 
