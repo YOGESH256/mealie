@@ -82,8 +82,7 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
         if with_options:
             schema = override_schema or self.schema
             return q.options(*schema.loader_options())
-        else:
-            return q
+        return q
 
     def _filter_builder(self, **kwargs) -> dict[str, Any]:
         dct = {}
