@@ -64,8 +64,6 @@ class RateLimitError(Exception):
     This exception is raised when an external API returns a rate limit (429) error.
     """
 
-    pass
-
 
 class VideoDownloadError(Exception):
     """
