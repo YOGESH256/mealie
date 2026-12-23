@@ -103,8 +103,7 @@ class BasePublicGroupExploreController(BasePublicController):
         return household
 
     def get_explore_url_path(self, endpoint: str) -> str:
-        if endpoint.startswith("/"):
-            endpoint = endpoint[1:]
+        endpoint = endpoint.removeprefix("/")
         return f"/explore/groups/{self.group.slug}/{endpoint}"
 
 
