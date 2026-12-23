@@ -419,7 +419,7 @@ class RecipeService(RecipeServiceBase):
         # make sure categories and tags and food/unit are valid
         if key == "recipe_category":
             return self._transform_category_or_tag(data, self.repos.categories)
-        elif key == "tags":
+        if key == "tags":
             return self._transform_category_or_tag(data, self.repos.tags)
         elif key == "food":
             return self._transform_food(data)
