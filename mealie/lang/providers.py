@@ -49,8 +49,7 @@ def get_locale_provider(accept_language: str | None = Header(None)) -> Translato
 def get_locale_config(accept_language: str | None = Header(None)) -> LocaleConfig:
     if accept_language and accept_language in LOCALE_CONFIG:
         return LOCALE_CONFIG[accept_language]
-    else:
-        return LOCALE_CONFIG["en-US"]
+    return LOCALE_CONFIG["en-US"]
 
 
 @lru_cache
