@@ -137,7 +137,7 @@ async def _read_capped(resp: httpx.Response, timeout: int, max_bytes: int | None
     async for chunk in resp.aiter_bytes(chunk_size=1024):
         content += chunk
         if time.monotonic() - start_time > timeout:
-            raise ForceTimeoutException()
+            raise ForceTimeoutException
         # Servers that omit or understate Content-Length are caught by the running total.
         if max_bytes is not None and len(content) > max_bytes:
             raise ResponseTooLargeError(f"response body exceeds {max_bytes} bytes")
