@@ -420,8 +420,7 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
             pagination.page = total_pages
 
         # failsafe for user input error
-        if pagination.page < 1:
-            pagination.page = 1
+        pagination.page = max(pagination.page, 1)
 
         offset = (pagination.page - 1) * pagination.per_page
         # A query that is already ordered (e.g. by search relevance) keeps random as a tiebreaker only,
