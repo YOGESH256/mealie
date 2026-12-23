@@ -423,11 +423,11 @@ class RecipeService(RecipeServiceBase):
             return self._transform_category_or_tag(data, self.repos.tags)
         if key == "food":
             return self._transform_food(data)
-        elif key == "unit":
+        if key == "unit":
             return self._transform_unit(data)
-        elif key == "tools":
+        if key == "tools":
             return self._transform_tool(data)
-        elif key == "referenced_recipe":
+        if key == "referenced_recipe":
             return self._transform_referenced_recipe(data)
         # recursively process other objects
         for k, v in data.items():
