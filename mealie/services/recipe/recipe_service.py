@@ -404,7 +404,7 @@ class RecipeService(RecipeServiceBase):
 
             return data
 
-        elif not isinstance(data, dict):
+        if not isinstance(data, dict):
             return data
 
         # extras is free-form user data, so it is copied as-is: walking into it would add the
