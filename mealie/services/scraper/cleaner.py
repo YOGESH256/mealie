@@ -763,9 +763,8 @@ def clean_nutrition(nutrition: dict | None) -> dict[str, str]:
                 output_nutrition[key] = str(float(output_nutrition[key]) * 1000)
 
     for key in ["calories"]:
-        if val := nutrition.get(key, None):
-            if isinstance(val, int | float):
-                with contextlib.suppress(AttributeError, TypeError):
-                    output_nutrition[key] = str(val)
+        if (val := nutrition.get(key, None)) and isinstance(val, int | float):
+            with contextlib.suppress(AttributeError, TypeError):
+                output_nutrition[key] = str(val)
 
     return output_nutrition
