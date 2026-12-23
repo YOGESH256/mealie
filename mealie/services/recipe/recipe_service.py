@@ -397,7 +397,7 @@ class RecipeService(RecipeServiceBase):
                 items = [item for item in items if item is not None]
             return items
 
-        elif isinstance(data, str):
+        if isinstance(data, str):
             # make sure the user is valid
             if key == "user_id":
                 return self._transform_user_id(str(data))
