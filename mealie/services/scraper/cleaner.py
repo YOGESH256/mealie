@@ -491,10 +491,7 @@ def _get_servings_options() -> set[str]:
 
 def _is_serving_string(txt: str) -> bool:
     txt = txt.strip().lower()
-    for option in _get_servings_options():
-        if option in txt.strip().lower():
-            return True
-    return False
+    return any(option in txt.strip().lower() for option in _get_servings_options())
 
 
 def clean_yield(yields: str | list[str] | None) -> tuple[float, float, str]:
