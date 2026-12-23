@@ -329,7 +329,7 @@ async def resilient_fetch(
 
     settings = get_app_settings()
     proxy = settings.SCRAPER_PROXY_URL or None
-    proxy_first = bool(proxy) and settings.SCRAPER_PROXY_MODE == ScraperProxyMode.always
+    proxy_first = bool(proxy) and ScraperProxyMode.always == settings.SCRAPER_PROXY_MODE
 
     result, blocked = await _rotate(
         url, method, timeout, read_body, proxy if proxy_first else None, deadline, max_bytes
