@@ -94,7 +94,6 @@ class EventOperation(Enum):
 class EventDocumentDataBase(MealieModel):
     document_type: EventDocumentType
     operation: EventOperation
-    ...
 
 
 class EventMealplanData(EventDocumentDataBase):
