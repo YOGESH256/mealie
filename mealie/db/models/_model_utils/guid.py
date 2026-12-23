@@ -42,10 +42,9 @@ class GUID(TypeDecorator):
     def _uuid_value(self, value):
         if value is None:
             return value
-        else:
-            if not isinstance(value, uuid.UUID):
-                value = uuid.UUID(value)
-            return value
+        if not isinstance(value, uuid.UUID):
+            value = uuid.UUID(value)
+        return value
 
     def process_result_value(self, value, dialect):
         return self._uuid_value(value)
