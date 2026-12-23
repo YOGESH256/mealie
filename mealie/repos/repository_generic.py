@@ -137,10 +137,9 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
         fltr = self._filter_builder(**query_by)
         q = self._query(override_schema=eff_schema).filter_by(**fltr)
 
-        if order_by:
-            if order_attr := getattr(self.model, str(order_by)):
-                order_attr = order_attr.desc()
-                q = q.order_by(order_attr)
+        if order_by and (order_attr := getattr(self.model, str(order_by))):
+            order_attr = order_attr.desc()
+            q = q.order_by(order_attr)
 
         q = q.offset(start).limit(limit)
         result = self.session.execute(q).unique().scalars().all()
