@@ -199,8 +199,7 @@ class RecipeService(RecipeServiceBase):
         if isinstance(slug_or_id, UUID):
             return self._get_recipe(slug_or_id, "id")
 
-        else:
-            return self._get_recipe(slug_or_id, "slug")
+        return self._get_recipe(slug_or_id, "slug")
 
     def create_one(self, create_data: RecipeDraft | RecipeCreate) -> RecipeOut:
         if create_data.name is None:
