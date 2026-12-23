@@ -84,8 +84,6 @@ class BasePublicController(_BaseController):
     by all Admin controllers.
     """
 
-    ...
-
 
 class BasePublicGroupExploreController(BasePublicController):
     """
