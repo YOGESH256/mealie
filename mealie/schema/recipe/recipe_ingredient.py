@@ -340,8 +340,7 @@ class RecipeIngredientBase(MealieModel):
     def validate_unit(cls, v):
         if isinstance(v, str):
             return IngredientUnitCreate(name=v)
-        else:
-            return v
+        return v
 
     @field_validator("food", mode="before")
     @classmethod
