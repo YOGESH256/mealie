@@ -171,25 +171,29 @@ def _allocate_routes_by_method_name(router: APIRouter, url: str, function_member
         (route.endpoint, route.path) for route in router.routes if isinstance(route, APIRoute)
     ]
     for name, func in function_members:
-        if hasattr(router, name) and not name.startswith("__") and not name.endswith("__"):
-            if (func, url) not in existing_routes_endpoints:
-                response_model = None
-                responses = None
-                kwargs = {}
-                status_code = 200
+        if (
+            hasattr(router, name)
+            and not name.startswith("__")
+            and not name.endswith("__")
+            and (func, url) not in existing_routes_endpoints
+        ):
+            response_model = None
+            responses = None
+            kwargs = {}
+            status_code = 200
 
-                if return_types_func := getattr(func, RETURN_TYPES_FUNC_KEY, None):
-                    response_model, status_code, responses, kwargs = return_types_func()
+            if return_types_func := getattr(func, RETURN_TYPES_FUNC_KEY, None):
+                response_model, status_code, responses, kwargs = return_types_func()
 
-                api_resource = router.api_route(
-                    url,
-                    methods=[name.capitalize()],
-                    response_model=response_model,
-                    status_code=status_code,
-                    responses=responses,
-                    **kwargs,
-                )
-                api_resource(func)
+            api_resource = router.api_route(
+                url,
+                methods=[name.capitalize()],
+                response_model=response_model,
+                status_code=status_code,
+                responses=responses,
+                **kwargs,
+            )
+            api_resource(func)
 
 
 def _update_cbv_route_endpoint_signature(cls: type[Any], route: Route | WebSocketRoute) -> None:
