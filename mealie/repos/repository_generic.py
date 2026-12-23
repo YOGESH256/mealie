@@ -496,41 +496,38 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
             case_stmt = case({id_: i for i, id_ in enumerate(shuffled_ids)}, value=self.model.id)
             return query.order_by(case_stmt)
 
-        else:
-            for order_by_val in request_query.order_by.split(","):
-                try:
-                    order_by_val = order_by_val.strip()
-                    if ":" in order_by_val:
-                        order_by, order_dir_val = order_by_val.split(":")
-                        order_dir = OrderDirection(order_dir_val)
-                    else:
-                        order_by = order_by_val
-                        order_dir = request_query.order_direction
+        for order_by_val in request_query.order_by.split(","):
+            try:
+                order_by_val = order_by_val.strip()
+                if ":" in order_by_val:
+                    order_by, order_dir_val = order_by_val.split(":")
+                    order_dir = OrderDirection(order_dir_val)
+                else:
+                    order_by = order_by_val
+                    order_dir = request_query.order_direction
 
-                    order_attr = QueryFilterBuilder.get_order_attr(
-                        order_by,
-                        self.model,
-                        descending=order_dir is OrderDirection.desc,
-                        column_aliases=self.column_aliases,
-                    )
+                order_attr = QueryFilterBuilder.get_order_attr(
+                    order_by,
+                    self.model,
+                    descending=order_dir is OrderDirection.desc,
+                    column_aliases=self.column_aliases,
+                )
 
-                    query = self.add_order_attr_to_query(
-                        query, order_attr, order_dir, request_query.order_by_null_position
-                    )
+                query = self.add_order_attr_to_query(query, order_attr, order_dir, request_query.order_by_null_position)
 
-                except NonFilterableValueError as e:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f'Invalid order_by statement "{request_query.order_by}": {e.message}',
-                    ) from e
+            except NonFilterableValueError as e:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f'Invalid order_by statement "{request_query.order_by}": {e.message}',
+                ) from e
 
-                except ValueError as e:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f'Invalid order_by statement "{request_query.order_by}": "{order_by_val}" is invalid',
-                    ) from e
+            except ValueError as e:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f'Invalid order_by statement "{request_query.order_by}": "{order_by_val}" is invalid',
+                ) from e
 
-            return query
+        return query
 
     def add_search_to_query(self, query: Select, schema: type[Schema], search: str) -> Select:
         search_filter = SearchFilter(self.session, search, schema._normalize_search)
