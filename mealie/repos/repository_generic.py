@@ -320,9 +320,9 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
         if count:
             q = select(func.count(self.model.id)).filter(attribute_name == attr_match)
             return self.session.scalar(q)
-        else:
-            q = self._query(override_schema=eff_schema).filter(attribute_name == attr_match)
-            return [eff_schema.model_validate(x) for x in self.session.execute(q).scalars().all()]
+
+        q = self._query(override_schema=eff_schema).filter(attribute_name == attr_match)
+        return [eff_schema.model_validate(x) for x in self.session.execute(q).scalars().all()]
 
     def page_all(
         self,
