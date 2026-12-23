@@ -50,8 +50,6 @@ class MealPlanEntriesChanged(Exception):
     This exception is raised when meal plan entries change during a reorder operation.
     """
 
-    pass
-
 
 class OpenAIServiceError(Exception):
     """
