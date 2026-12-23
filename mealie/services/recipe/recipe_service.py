@@ -421,7 +421,7 @@ class RecipeService(RecipeServiceBase):
             return self._transform_category_or_tag(data, self.repos.categories)
         if key == "tags":
             return self._transform_category_or_tag(data, self.repos.tags)
-        elif key == "food":
+        if key == "food":
             return self._transform_food(data)
         elif key == "unit":
             return self._transform_unit(data)
