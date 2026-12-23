@@ -38,8 +38,8 @@ def get_public_group(group_slug: str = fastapi.Path(...), session=Depends(genera
 
     if not group or group.preferences.private_group:
         raise HTTPException(404, "group not found")
-    else:
-        return group
+
+    return group
 
 
 async def get_auth_token(
