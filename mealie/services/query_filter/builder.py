@@ -61,8 +61,7 @@ class QueryFilterBuilderComponent:
     def strip_quotes_from_string(val: str) -> str:
         if len(val) > 2 and val[0] == '"' and val[-1] == '"':
             return val[1:-1]
-        else:
-            return val
+        return val
 
     def __init__(
         self, attribute_name: str, relationship: RelationalKeyword | RelationalOperator, value: str | list[str]
