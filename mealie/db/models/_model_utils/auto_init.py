@@ -136,10 +136,10 @@ def handle_one_to_many_list(
             elems_to_create.append(elem)
             continue
 
-        elif existing_elem is None:
+        if existing_elem is None:
             continue
 
-        elif isinstance(elem, dict):
+        if isinstance(elem, dict):
             for key, value in elem.items():
                 if key not in cfg.exclude and key not in _OWNERSHIP_COLUMNS:
                     setattr(existing_elem, key, value)
