@@ -51,12 +51,11 @@ class MealieCrudRoute(APIRoute):
                 except AttributeError:
                     return response
 
-                if isinstance(response_body, dict):
-                    if last_modified := response_body.get("updatedAt"):
-                        response.headers["last-modified"] = last_modified
+                if isinstance(response_body, dict) and (last_modified := response_body.get("updatedAt")):
+                    response.headers["last-modified"] = last_modified
 
-                        # Force no-cache for all responses to prevent browser from caching API calls
-                        response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+                    # Force no-cache for all responses to prevent browser from caching API calls
+                    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
             return response
 
         return custom_route_handler
