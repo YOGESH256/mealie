@@ -521,9 +521,8 @@ class QueryFilterBuilder:
             consolidated_group = self._consolidate_group(partial_group, logical_operator_stack)
             if not partial_group_stack:
                 return query.filter(consolidated_group)
-            else:
-                partial_group = partial_group_stack.pop()
-                partial_group.append(consolidated_group)
+            partial_group = partial_group_stack.pop()
+            partial_group.append(consolidated_group)
 
     @staticmethod
     def _break_filter_string_into_components(filter_string: str) -> list[str]:
