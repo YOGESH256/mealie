@@ -347,8 +347,7 @@ class RecipeIngredientBase(MealieModel):
     def validate_food(cls, v):
         if isinstance(v, str):
             return IngredientFoodCreate(name=v)
-        else:
-            return v
+        return v
 
     def _format_quantity_for_display(self) -> str:
         """How the quantity should be displayed"""
