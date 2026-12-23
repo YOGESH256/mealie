@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 from datetime import UTC, datetime
@@ -192,10 +193,8 @@ class RecipeService(RecipeServiceBase):
 
     def get_one(self, slug_or_id: str | UUID) -> RecipeOut:
         if isinstance(slug_or_id, str):
-            try:
+            with contextlib.suppress(ValueError):
                 slug_or_id = UUID(slug_or_id)
-            except ValueError:
-                pass
 
         if isinstance(slug_or_id, UUID):
             return self._get_recipe(slug_or_id, "id")
