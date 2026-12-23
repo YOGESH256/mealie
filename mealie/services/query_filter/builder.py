@@ -117,11 +117,12 @@ class QueryFilterBuilderComponent:
             if isinstance(model_attr_type, sqltypes.String):
                 sanitized_values[i] = v.lower()
 
-            if self.relationship is RelationalKeyword.LIKE or self.relationship is RelationalKeyword.NOT_LIKE:
-                if not isinstance(model_attr_type, sqltypes.String):
-                    raise ValueError(
-                        f'invalid query string: "{self.relationship.value}" can only be used with string columns'
-                    )
+            if (
+                self.relationship is RelationalKeyword.LIKE or self.relationship is RelationalKeyword.NOT_LIKE
+            ) and not isinstance(model_attr_type, sqltypes.String):
+                raise ValueError(
+                    f'invalid query string: "{self.relationship.value}" can only be used with string columns'
+                )
 
             if isinstance(model_attr_type, (GUID)):
                 try:
