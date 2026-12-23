@@ -25,8 +25,6 @@ class RecursiveRecipe(Exception):
     This exception is raised when a recipe references itself, either directly or indirectly.
     """
 
-    pass
-
 
 class SlugError(Exception):
     """
