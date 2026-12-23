@@ -563,8 +563,7 @@ class RecipeService(RecipeServiceBase):
         # Copy ingredients to make them independent of the original
         def copy_recipe_ingredient(ingredient: RecipeIngredient):
             new_reference_id = uuid4()
-            new_ingredient = ingredient.model_copy(update={"reference_id": new_reference_id})
-            return new_ingredient
+            return ingredient.model_copy(update={"reference_id": new_reference_id})
 
         new_name = dup_data.name if dup_data.name else old_recipe.name
         draft.id = uuid4()
